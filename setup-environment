@@ -128,7 +128,13 @@ then
 fi
 
 # Warning: Sourcing the oe-init-build-env script changes the current directory.
-TEMPLATECONF=$MANIFEST_PATH_BBLAYERS_TEMPLATE/conf/template/ source $MANIFEST_PATH_OPENEMBEDDED_CORE/oe-init-build-env ${_BUILDDIR}
+_TEMPLATECONF="${MANIFEST_PATH_BBLAYERS_TEMPLATE}/conf/templates/rdke"
+if ! TEMPLATECONF="$_TEMPLATECONF" source "$MANIFEST_PATH_OPENEMBEDDED_CORE/oe-init-build-env" "$_BUILDDIR"; then
+    echo >&2 "Error: Failed to initialize the build environment with TEMPLATECONF=$_TEMPLATECONF"
+    unset _TEMPLATECONF
+    return 1
+fi
+unset _TEMPLATECONF
 
 if [ "$_CONFIGS_FOUND" ]; then
     echo -e "\nConfig files already exist in folder ${_BUILDDIR}/conf/, they were not modified."
