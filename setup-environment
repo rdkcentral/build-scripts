@@ -154,6 +154,7 @@ fi
 
 case "$(sed -n 's/^__version__ = "\(.*\)"/\1/p' $MANIFEST_PATH_BITBAKE/bin/bitbake)"
 in
+    2.18.*) _DISTRO_CODENAME="wrynose" ;;
     2.0.*) _DISTRO_CODENAME="kirkstone" ;;
     2.2.*) _DISTRO_CODENAME="kirkstone" ;;
     1.46.*) _DISTRO_CODENAME="dunfell" ;;
